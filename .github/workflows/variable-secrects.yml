@@ -2,6 +2,8 @@ name: Exploring Variable and Secrets
 
 on:
   workflow_dispatch:
+  # schedule:
+  #   - cron: "*/5 * * * *" # Runs every day at midnight
   # push
 
 env:
@@ -23,6 +25,9 @@ jobs:
 
   deploy:
     needs: docker
+    concurrency:
+      group: production-deployment
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     steps:
       - name: Docker Run
